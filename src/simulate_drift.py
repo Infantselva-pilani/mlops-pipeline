@@ -22,7 +22,7 @@ from src.monitor import (
 )
 
 RANDOM_STATE = 42
-DRIFT_MULTIPLIER = 1.35
+DRIFT_MULTIPLIER = 1.45
 BENCHMARK_REPORT_PATH = Path("reports/recovery_benchmark.json")
 
 
