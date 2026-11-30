@@ -6,6 +6,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 import mlflow
 import mlflow.sklearn
 
+
 def run_training():
     # Set tracking URI and experiment
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
@@ -40,6 +41,7 @@ def run_training():
         y_pred = model.predict(X_test)
         y_prob = model.predict_proba(X_test)[:, 1]
 
+        # 8. Model evaluation
         metrics = {
             "accuracy": accuracy_score(y_test, y_pred),
             "precision": precision_score(y_test, y_pred),
@@ -48,6 +50,7 @@ def run_training():
             "roc_auc": roc_auc_score(y_test, y_prob)
         }
 
+        # 9. Log model parameters and evaluation metrics
         mlflow.log_params(params)
         mlflow.log_metrics(metrics)
 
@@ -58,6 +61,9 @@ def run_training():
             skops_trusted_types=["sklearn.tree._tree.Tree"]
         )
         print("Training completed and model logged successfully.")
+
+        print("\nModel successfully trained and logged to MLflow.")
+
 
 if __name__ == "__main__":
     run_training()
