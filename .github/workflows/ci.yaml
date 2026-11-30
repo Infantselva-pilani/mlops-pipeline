@@ -101,22 +101,7 @@ jobs:
       # 11. Build Docker Image
       - name: Build Reproducible Docker Image
         run: |
-          docker build \
-            -t ghcr.io/${{ steps.image.outputs.owner }}/churn-service:${{ github.sha }} \
-            -t ghcr.io/${{ steps.image.outputs.owner }}/churn-service:latest \
-            .
+          IMAGE_NAME="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/churn-service"
+          IMAGE_TAG="${GITHUB_SHA}"
 
-      # 12. Authenticate with GitHub Container Registry
-      - name: Login to GitHub Container Registry
-        if: github.event_name == 'push'
-        run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io \
-            -u "${{ github.actor }}" \
-            --password-stdin
-
-      # 13. Push Docker Image to GHCR
-      - name: Push Docker Image to GHCR
-        if: github.event_name == 'push'
-        run: |
-          docker push ghcr.io/${{ steps.image.outputs.owner }}/churn-service:${{ github.sha }}
-          docker push ghcr.io/${{ steps.image.outputs.owner }}/churn-service:latest
+          docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" .

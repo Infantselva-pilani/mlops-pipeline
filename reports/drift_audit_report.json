@@ -1,27 +1,20 @@
 {
-  "overall_drift_detected": true,
-  "ks_p_value_threshold": 0.05,
-  "psi_alert_threshold": 0.2,
-  "baseline_samples": 7032,
-  "buffered_samples": 1407,
-  "features": {
-    "tenure": {
-      "ks_statistic": 0.0275,
-      "p_value": 0.33182358021829944,
-      "psi": 0.0048,
-      "drift_detected": false
-    },
-    "MonthlyCharges": {
-      "ks_statistic": 0.3285,
-      "p_value": 9.339403611705662e-113,
-      "psi": 1.9435,
-      "drift_detected": true
-    },
-    "TotalCharges": {
-      "ks_statistic": 0.0975,
-      "p_value": 3.7320183406617003e-10,
-      "psi": 0.0894,
-      "drift_detected": true
-    }
+  "tenure": {
+    "ks_stat": 0.0,
+    "p_value": 1.0,
+    "psi": 0.0,
+    "drift_status": "STABLE"
+  },
+  "MonthlyCharges": {
+    "ks_stat": 0.338,
+    "p_value": 1.0573527087082822e-25,
+    "psi": 0.7388,
+    "drift_status": "DRIFT DETECTED"
+  },
+  "TotalCharges": {
+    "ks_stat": 0.0,
+    "p_value": 1.0,
+    "psi": 0.0,
+    "drift_status": "STABLE"
   }
 }
